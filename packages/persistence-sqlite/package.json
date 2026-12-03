@@ -31,11 +31,11 @@
     "@krantho/core": "workspace:*",
     "@krantho/persistence": "workspace:*",
     "@krantho/seo-shared": "workspace:*",
-    "better-sqlite3": "^13.1.1"
+    "better-sqlite3": "^13.2.0"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
   }
 }

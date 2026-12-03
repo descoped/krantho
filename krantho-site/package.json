@@ -24,18 +24,18 @@
     "@krantho/studio": "workspace:*",
     "@krantho/ui-react": "workspace:*",
     "@plausible-analytics/tracker": "^0.4.7",
-    "marked": "^18.2.0",
+    "marked": "^18.4.0",
     "minisearch": "^7.2.0",
-    "next": "~16.4.6",
-    "postgres": "^4.1.1",
+    "next": "~16.5.0",
+    "postgres": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "shiki": "^4.6.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "typescript": "^7.0.2"
   },
   "note": "The krantho website, built with krantho on the workspace's own packages."

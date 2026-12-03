@@ -1,5 +1,5 @@
 import { Save } from 'lucide-react'
-import { type FormEvent, type ReactElement, useId, useRef, useState } from 'react'
+import { type ReactElement, type SubmitEvent, useId, useRef, useState } from 'react'
 import { ActionButton } from '../editor/action-button.js'
 import type { MediaFolder, MediaItem } from '../lib/api.js'
 import { Button } from '../ui/button.js'
@@ -204,7 +204,7 @@ export function DrawerDetails(props: DrawerDetailsProps): ReactElement {
   const save = useSaveDetails(item, props.onSaved)
   const gate = useRenameGate(props.references, () => void save.run(details))
   const change = (patch: Partial<Details>): void => setDetails((d) => ({ ...d, ...patch }))
-  function submit(event: FormEvent): void {
+  function submit(event: SubmitEvent): void {
     event.preventDefault()
     if (!props.canEdit || save.busy || gate.state.phase !== 'idle') return
     if (details.filename === item.filename) void save.run(details)

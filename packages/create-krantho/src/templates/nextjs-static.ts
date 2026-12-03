@@ -30,14 +30,14 @@ function packageJson(options: ProjectOptions): string {
     '@krantho/seo': KRANTHO_RANGE,
     '@krantho/static': KRANTHO_RANGE,
     '@krantho/ui-react': KRANTHO_RANGE,
-    next: '^16.4.6',
+    next: '^16.5.0',
     react: '^19.3.1',
     'react-dom': '^19.3.1',
     zod: '^4.6.7',
   }
   const devDeps: Record<string, string> = {
-    '@types/node': '^26.6.6',
-    '@types/react': '^19.3.0',
+    '@types/node': '^26.6.11',
+    '@types/react': '^19.3.3',
     typescript: '^7.0.2',
   }
   const pkg = {

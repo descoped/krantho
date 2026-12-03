@@ -37,7 +37,7 @@ function packageJson(options: ProjectOptions): string {
     '@krantho/server-next': KRANTHO_RANGE,
     '@krantho/ui-react': KRANTHO_RANGE,
     '@krantho/schema': KRANTHO_RANGE,
-    next: '^16.4.6',
+    next: '^16.5.0',
     react: '^19.3.1',
     'react-dom': '^19.3.1',
     zod: '^4.6.7',
@@ -49,14 +49,14 @@ function packageJson(options: ProjectOptions): string {
   }
 
   if (options.ui === 'mui') {
-    deps['@mui/material'] = '^9.5.0'
+    deps['@mui/material'] = '^9.6.0'
     deps['@emotion/react'] = '^11.14.0'
     deps['@emotion/styled'] = '^11.14.1'
   }
 
   const devDeps: Record<string, string> = {
-    '@types/node': '^26.6.6',
-    '@types/react': '^19.3.0',
+    '@types/node': '^26.6.11',
+    '@types/react': '^19.3.3',
     typescript: '^7.0.2',
   }
 

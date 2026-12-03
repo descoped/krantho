@@ -41,9 +41,9 @@ function packageJson(options: ProjectOptions): string {
     '@krantho/core': KRANTHO_RANGE,
     '@krantho/schema': KRANTHO_RANGE,
     '@krantho/persistence-sqlite': KRANTHO_RANGE,
-    '@sveltejs/adapter-auto': '^8.0.1',
-    '@sveltejs/kit': '^3.2.0',
-    svelte: '^5.57.3',
+    '@sveltejs/adapter-auto': '^9.0.0',
+    '@sveltejs/kit': '^3.4.1',
+    svelte: '^5.60.0',
     zod: '^4.6.7',
   }
 
@@ -53,10 +53,10 @@ function packageJson(options: ProjectOptions): string {
   }
 
   const devDeps: Record<string, string> = {
-    '@types/node': '^26.6.6',
+    '@types/node': '^26.6.11',
     // SvelteKit 3 supports TypeScript 6
     typescript: '^6.0.3',
-    vite: '^8.3.8',
+    vite: '^8.4.1',
   }
 
   const pkg = {

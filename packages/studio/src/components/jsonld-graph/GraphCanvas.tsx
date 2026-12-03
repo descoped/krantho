@@ -14,7 +14,7 @@ import {
   useReactFlow,
 } from '@xyflow/react'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
-import '@xyflow/react/dist/style.css'
+import '@xyflow/react/style.css'
 import dagre from 'dagre'
 import type { CatalogDetailResponse, CatalogType } from '../../lib/api-types.js'
 import {
@@ -99,7 +99,8 @@ function GraphCanvasInner({
       const bounds = getNodesBounds(nodes)
       if (!flowRef.current) return
       const { width, height } = flowRef.current.getBoundingClientRect()
-      const viewport = getViewportForBounds(bounds, width, height, 0.2, 1, 0.15)
+      // xyflow 13 reads a bare number as pixels; 6.5% is the margin the old 0.15 gave
+      const viewport = getViewportForBounds(bounds, width, height, 0.2, 1, '6.5%')
       // Override y to align to top with padding
       setViewport({ x: viewport.x, y: 30, zoom: viewport.zoom }, { duration: 0 })
     }, 100)

@@ -19,15 +19,16 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@adobe/structured-data-validator@1.7.1'
-  - '@aws-sdk/client-cloudfront@3.1168.0'
-  - '@aws-sdk/client-s3@3.1168.0'
   - '@vercel/cli-config@0.4.0'
-  - '@vercel/functions@3.11.2'
-  - '@vercel/oidc@4.0.9'
 
 # A patched release of a transitive dependency that its parent's range still allows an
 # unpatched version of, within the major the parent uses.
 overrides:
   # glob 9 to 14.0.1 (CVE: AbortSignal traversal) and the minimatch they bring; their users take 14's API
   'glob@>=9 <14.0.2': ^14.0.2
+  # cross-spawn 7.0.x (command injection on Windows when spawning batch files), under execa and cross-env
+  'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2
+  # tar 7.5.22 and later 7.x (symlink escape, extraction deadlocks, zstd crash). Its one user is
+  # @mapbox/node-pre-gyp under @vercel/nft, which loads only the binary locator (`find`) and never tar
+  'tar@>=7.5.22 <8': ^8.0.5
   zod: ^4.6.7

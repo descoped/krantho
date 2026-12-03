@@ -1,5 +1,5 @@
 import { FolderPlus, Pencil, Trash2 } from 'lucide-react'
-import { type FormEvent, type ReactElement, useId, useRef, useState } from 'react'
+import { type ReactElement, type SubmitEvent, useId, useRef, useState } from 'react'
 import { ActionButton } from '../editor/action-button.js'
 import {
   createMediaFolder,
@@ -27,7 +27,7 @@ function FolderNameForm(props: FolderNameFormProps): ReactElement {
   const id = useId()
   const [name, setName] = useState(props.initial)
   const [busy, setBusy] = useState(false)
-  async function submit(event: FormEvent): Promise<void> {
+  async function submit(event: SubmitEvent): Promise<void> {
     event.preventDefault()
     if (!name.trim() || busy) return
     setBusy(true)

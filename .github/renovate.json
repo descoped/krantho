@@ -24,8 +24,7 @@
   "branchConcurrentLimit": 10,
   "prConcurrentLimit": 5,
   "recreateWhen": "always",
-  "dependencyDashboard": true,
-  "dependencyDashboardAutoclose": true,
+  "dependencyDashboard": { "enabled": true, "autoclose": true },
   "dependencyDashboardApproval": false,
   "packageRules": [
     {
@@ -40,6 +39,25 @@
       "matchUpdateTypes": ["major"],
       "automerge": false,
       "labels": ["dependencies", "major-update"]
+    },
+    {
+      "description": "Hold the Postgres Docker image at 18: version 19 waits for the operator's go",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres"],
+      "allowedVersions": "<19"
+    },
+    {
+      "description": "Hold TypeScript below 7.1: 7.1 waits for the operator's go. Lift this rule by hand.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7.1"
+    },
+    {
+      "description": "SvelteKit 3 and svelte-check support TypeScript 6, so the SvelteKit packages stay on it until TypeScript 7.1. Lift this rule by hand.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["typescript"],
+      "matchFileNames": ["examples/sveltekit-*/package.json", "packages/server-sveltekit/package.json", "packages/ui-svelte/package.json"],
+      "allowedVersions": "<7"
     },
     {
       "description": "Critical frameworks - require manual review even for minor/patch",

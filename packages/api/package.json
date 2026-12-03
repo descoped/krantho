@@ -34,7 +34,7 @@
     "@krantho/persistence": "workspace:*",
     "@krantho/schema": "workspace:*",
     "@krantho/seo-shared": "workspace:*",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   },
   "peerDependencies": {
     "@krantho/seo": "workspace:*",
@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@krantho/persistence-sqlite": "workspace:*",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
     "zod": "^4.6.7"
   }
