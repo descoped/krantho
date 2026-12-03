@@ -31,12 +31,12 @@
     "@krantho/core": "workspace:*",
     "@krantho/persistence": "workspace:*",
     "@krantho/seo-shared": "workspace:*",
-    "postgres": "^4.1.1"
+    "postgres": "^4.2.0"
   },
   "devDependencies": {
     "@krantho/persistence-sqlite": "workspace:*",
     "@testcontainers/postgresql": "^12.2.2",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
   }
 }
