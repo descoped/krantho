@@ -33,15 +33,15 @@ This is a **greenfield project**. There is no legacy code, no migration path, no
 
 ## Tech Stack
 
-- **Language**: TypeScript 6.x (strict mode), module: ESNext, target: ES2022
+- **Language**: TypeScript 7 (strict mode; the SvelteKit packages on TypeScript 6), module: ESNext, target: ES2022
 - **Build**: pnpm workspace monorepo with per-package `tsc`
-- **Frameworks**: Next.js 16.x / React 19.x, SvelteKit 2 / Svelte 5
-- **UI**: MUI v7 (optional), Tailwind CSS v4 (optional), plain HTML + semantic CSS
+- **Frameworks**: Next.js 16.x / React 19.x, SvelteKit 3 / Svelte 5
+- **UI**: MUI v9 (optional), Tailwind CSS v4 (optional), plain HTML + semantic CSS
 - **Content**: Markdown with YAML frontmatter, SQLite persistence
 - **Studio**: React SPA (Vite), served as static files by server packages
-- **Testing**: Vitest 4.x
+- **Testing**: Vitest 5.x
 - **Formatting**: Biome 2.x
-- **Package Manager**: pnpm 10.x
+- **Package Manager**: pnpm 12.x
 
 ## Commands
 

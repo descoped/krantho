@@ -16,5 +16,4 @@ pnpm run build
 # The reference example: the site on http://localhost:4002, Studio at /studio
 cd examples/nextjs-shadcn
 pnpm dev -p 4002
-# On Node 26 the dev script fails (an open issue); run `pnpm exec next dev -p 4002`
 ```

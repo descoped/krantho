@@ -65,10 +65,10 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 
 | Port | App | Framework | UI |
 |------|-----|-----------|-----|
-| 4001 | `examples/nextjs-mui/` | Next.js 16 | Material UI 7 |
+| 4001 | `examples/nextjs-mui/` | Next.js 16 | Material UI 9 |
 | 4002 | `examples/nextjs-shadcn/` | Next.js 16 | Tailwind CSS v4 |
-| 4003 | `examples/sveltekit-tailwind/` | SvelteKit 2 | Tailwind CSS v4 |
-| 4004 | `examples/sveltekit-shadcn/` | SvelteKit 2 | Tailwind CSS v4 |
+| 4003 | `examples/sveltekit-tailwind/` | SvelteKit 3 | Tailwind CSS v4 |
+| 4004 | `examples/sveltekit-shadcn/` | SvelteKit 3 | Tailwind CSS v4 |
 | 4005 | `examples/react-ssr/` | React 19 + Express | Vite 8 SSR |
 | 4006 | `examples/react-spa/` | React 19 | Vite 8 SPA |
 
@@ -128,7 +128,7 @@ The LLM features use a Console API key from `KRANTHO_LLM_ANTHROPIC_API_KEY`, bil
 
 ## Development
 
-Requires Node 22.9 or later and pnpm 10. The example apps and `krantho-site` load the repository root `.env` when you run their `dev` script. Copy [`.env.example`](.env.example) to `.env` and fill in only what you need. It is for development: production secrets live outside this repository, and no dev server loads them. Every variable is optional for local development: with none set, the apps start with no auth, SQLite under `.krantho/`, a temporary session secret, and AI enrichment reporting that no LLM provider is configured.
+Requires Node 22.9 or later and pnpm 12. The example apps and `krantho-site` load the repository root `.env` when you run their `dev` script. Copy [`.env.example`](.env.example) to `.env` and fill in only what you need. It is for development: production secrets live outside this repository, and no dev server loads them. Every variable is optional for local development: with none set, the apps start with no auth, SQLite under `.krantho/`, a temporary session secret, and AI enrichment reporting that no LLM provider is configured.
 
 To run AI enrichment on your Claude subscription while developing, set `KRANTHO_LLM_CLAUDE_CODE_OAUTH_TOKEN` in `.env` to the token `claude setup-token` prints and choose the `claude-code` provider (Haiku only). The `anthropic` provider never reads it and uses `KRANTHO_LLM_ANTHROPIC_API_KEY`. Subscription tokens are for development on your own machine only — deployments use the `anthropic` provider with a Console API key. See [`docs/ai.md`](docs/ai.md#credentials).
 
@@ -142,10 +142,10 @@ pnpm run format                  # Auto-format with Biome
 
 ## Tech Stack
 
-- **TypeScript 6** — strict mode, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`
-- **Vite 8** + **Vitest 4** — workspace test runner
+- **TypeScript 7** (the SvelteKit packages on 6) — strict mode, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`
+- **Vite 8** + **Vitest 5** — workspace test runner
 - **Biome 2** — formatting + lint
-- **pnpm 10** — workspace monorepo
+- **pnpm 12** — workspace monorepo
 - **SQLite** (better-sqlite3) — default persistence
 - **PostgreSQL** (postgres.js) — production persistence
 - **Zod 4** — schema validation

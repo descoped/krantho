@@ -1,6 +1,6 @@
 # @krantho/example-sveltekit
 
-A SvelteKit 2 + Svelte 5 example app demonstrating the krantho content model.
+A SvelteKit 3 + Svelte 5 example app demonstrating the krantho content model.
 
 ## What it demonstrates
 

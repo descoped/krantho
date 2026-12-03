@@ -1,6 +1,6 @@
 # SvelteKit + shadcn-svelte Example
 
-Demonstrates the **shadcn-svelte component pattern** with SvelteKit 2 and Svelte 5.
+Demonstrates the **shadcn-svelte component pattern** with SvelteKit 3 and Svelte 5.
 
 This example matches `../sveltekit-tailwind/` in functionality but wraps UI elements in composable, shadcn-style wrapper components (`Card`, `ServiceCard`) instead of using raw Tailwind utility classes directly in route templates.
 

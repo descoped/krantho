@@ -33,8 +33,8 @@ The krantho repository holds example apps that render the same site from the sam
 |---|---|
 | `nextjs-shadcn` | Next.js 16, React 19, Tailwind v4 |
 | `nextjs-mui` | Next.js 16, React 19, MUI v9 |
-| `sveltekit-tailwind` | SvelteKit 2, Svelte 5, Tailwind v4 |
-| `sveltekit-shadcn` | SvelteKit 2, Svelte 5, Tailwind v4 |
+| `sveltekit-tailwind` | SvelteKit 3, Svelte 5, Tailwind v4 |
+| `sveltekit-shadcn` | SvelteKit 3, Svelte 5, Tailwind v4 |
 | `react-ssr` | React 19, Vite 8, Express 5 |
 | `react-spa` | React 19, Vite 8, React Router 8 |
 

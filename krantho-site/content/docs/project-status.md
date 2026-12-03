@@ -23,7 +23,7 @@ These docs describe the latest release, and are updated with each one. [The chan
 
 ## Run krantho from source
 
-Running from source is for working on krantho itself, or trying the examples. You need Node.js 22.9.0 or later and pnpm 10 (`corepack enable` provides it).
+Running from source is for working on krantho itself, or trying the examples. You need Node.js 22.9.0 or later and pnpm 12 (`corepack enable` provides it).
 
 {{sample:run-from-source}}
 
