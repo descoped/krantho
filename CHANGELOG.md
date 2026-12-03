@@ -3,6 +3,26 @@
 Every krantho release, newest first. Versions follow [semver.org](https://semver.org); a release's tag is
 `vMAJOR.MINOR.PATCH`.
 
+## 1.1.5 - 2026-12-03
+
+### Changed
+
+- `create-krantho` scaffolds the current releases: Next.js 16.5, SvelteKit 3.4, Svelte 5.60, Vite 8.4, MUI 9.6 and
+  `@sveltejs/adapter-auto` 9. With adapter-auto 9, a SvelteKit site deployed to Cloudflare builds for Cloudflare
+  Workers rather than Cloudflare Pages.
+- Studio's graph canvas is built on `@xyflow/react` 13 and keeps its margin around the graph. The canvas follows
+  Studio's light or dark theme as before.
+- The status icons of the graph's property rows (missing required, missing recommended, set) are labelled images,
+  so screen readers announce them by their label.
+- Dependency updates, among them Next.js 16.5, SvelteKit 3.4.1, Svelte 5.60, Vite 8.4.1, Vitest 5.1.2, marked 18.4,
+  DOMPurify 3.5.1, postgres 4.2, `@vercel/functions` 3.12, the AWS SDK 3.1184 and sharp 0.35.6.
+
+### Security
+
+- `@krantho/media-vercel-blob` reaches `cross-spawn` through `@vercel/blob`, and cross-spawn 7.0 allows command
+  injection on Windows when it spawns batch files (GHSA-ghv9-86vm-4v8m). A fresh install resolves the fixed 7.1;
+  a project with an older lockfile updates it with `pnpm update cross-spawn` (or `npm update cross-spawn`).
+
 ## 1.1.4 - 2026-11-25
 
 ### Fixed
