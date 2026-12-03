@@ -71,7 +71,7 @@ writes the pnpm setting itself. A site on Postgres only does not need it.
    are for a site with a server.
 2. **Load the stack reference** and follow it for every file:
    - Next.js (App Router): `${CLAUDE_SKILL_DIR}/references/next.md`
-   - SvelteKit 2: `${CLAUDE_SKILL_DIR}/references/sveltekit.md`
+   - SvelteKit 3: `${CLAUDE_SKILL_DIR}/references/sveltekit.md`
    - Express with Vite (server-rendered React, or an SPA): `${CLAUDE_SKILL_DIR}/references/express.md`
 3. **Add the packages** (below), **write `krantho.config.ts`** and **`krantho.collections.ts`**.
 4. **Wire the API route, the Studio route and the page loader** for the stack.

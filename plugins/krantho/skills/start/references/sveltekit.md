@@ -11,7 +11,7 @@
 - Sitemap and robots.txt
 - Adapter
 
-Grounded in `examples/sveltekit-shadcn` of the krantho repository. SvelteKit 2, Svelte 5, Vite.
+Grounded in `examples/sveltekit-shadcn` of the krantho repository. SvelteKit 3, Svelte 5, Vite.
 
 ## Files
 
