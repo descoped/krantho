@@ -65,7 +65,7 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 
 | Port | App | Framework | UI |
 |------|-----|-----------|-----|
-| 4001 | `examples/nextjs-mui/` | Next.js 16 | Material UI 7 |
+| 4001 | `examples/nextjs-mui/` | Next.js 16 | Material UI 9 |
 | 4002 | `examples/nextjs-shadcn/` | Next.js 16 | Tailwind CSS v4 |
 | 4003 | `examples/sveltekit-tailwind/` | SvelteKit 3 | Tailwind CSS v4 |
 | 4004 | `examples/sveltekit-shadcn/` | SvelteKit 3 | Tailwind CSS v4 |

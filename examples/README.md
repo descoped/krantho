@@ -4,12 +4,12 @@ Six example applications demonstrating the krantho framework across different UI
 
 | Port | Directory | Stack | Rendering | UI Approach |
 |------|-----------|-------|-----------|-------------|
-| 4001 | `nextjs-mui/` | Next.js 16 + React 19 + MUI v7 | SSR (Next.js) | MUI components + CSS variables |
+| 4001 | `nextjs-mui/` | Next.js 16 + React 19 + MUI v9 | SSR (Next.js) | MUI components + CSS variables |
 | 4002 | `nextjs-shadcn/` | Next.js 16 + React 19 + Tailwind v4 | SSR (Next.js) | Tailwind utilities + CSS variables |
 | 4003 | `sveltekit-tailwind/` | SvelteKit 3 + Svelte 5 + Tailwind v4 | SSR (SvelteKit) | Tailwind utilities + CSS variables |
 | 4004 | `sveltekit-shadcn/` | SvelteKit 3 + Svelte 5 + Tailwind v4 | SSR (SvelteKit) | Tailwind utilities + CSS variables |
 | 4005 | `react-ssr/` | React 19 + Vite 8 + Express 5 | SSR (Vite + Express) | Plain React + CSS variables |
-| 4006 | `react-spa/` | React 19 + Vite 8 + react-router 7 | CSR (pure SPA) | Plain React + CSS variables |
+| 4006 | `react-spa/` | React 19 + Vite 8 + react-router 8 | CSR (pure SPA) | Plain React + CSS variables |
 
 ---
 
