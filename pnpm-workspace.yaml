@@ -26,7 +26,9 @@ minimumReleaseAgeExclude:
 overrides:
   # glob 9 to 14.0.1 (CVE: AbortSignal traversal) and the minimatch they bring; their users take 14's API
   'glob@>=9 <14.0.2': ^14.0.2
-  # tar 7.5.22 and later 7.x (symlink escape, extraction deadlocks, zstd crash); 8 keeps the CommonJS API
-  # @mapbox/node-pre-gyp calls (extract, create)
+  # cross-spawn 7.0.x (command injection on Windows when spawning batch files), under execa and cross-env
+  'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2
+  # tar 7.5.22 and later 7.x (symlink escape, extraction deadlocks, zstd crash). Its one user is
+  # @mapbox/node-pre-gyp under @vercel/nft, which loads only the binary locator (`find`) and never tar
   'tar@>=7.5.22 <8': ^8.0.5
   zod: ^4.6.7

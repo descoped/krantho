@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactElement, useId, useState } from 'react'
+import { type ReactElement, type SubmitEvent, useId, useState } from 'react'
 import type { UserAccount } from '../lib/api.js'
 import type { Role } from '../lib/auth.js'
 import { Button } from '../ui/button.js'
@@ -69,7 +69,7 @@ export function PersonDialog({ user, onSave, onClose }: PersonDialogProps): Reac
     role: user ? roleOf(user) : 'viewer',
   }))
   const { busy, error, setError, run } = useBusyAction()
-  function submit(event: FormEvent): void {
+  function submit(event: SubmitEvent): void {
     event.preventDefault()
     if (!user && !form.email.trim()) {
       setError('An account needs an email.')

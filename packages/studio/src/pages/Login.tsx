@@ -56,7 +56,7 @@ export function Login(): React.ReactElement {
     }
   }, [authMode])
 
-  async function handleSubmit(e: React.FormEvent): Promise<void> {
+  async function handleSubmit(e: React.SubmitEvent): Promise<void> {
     e.preventDefault()
     if (!token.trim()) return
 

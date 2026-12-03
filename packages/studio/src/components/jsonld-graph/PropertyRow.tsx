@@ -224,6 +224,7 @@ function ValidationBadge({
       <XCircle
         size={14}
         className="graph-property-badge graph-property-badge--required-missing"
+        role="img"
         aria-label="Missing required"
       />
     )
@@ -233,6 +234,7 @@ function ValidationBadge({
       <AlertCircle
         size={14}
         className="graph-property-badge graph-property-badge--recommended-missing"
+        role="img"
         aria-label="Missing recommended"
       />
     )
@@ -242,6 +244,7 @@ function ValidationBadge({
       <CheckCircle
         size={14}
         className="graph-property-badge graph-property-badge--set"
+        role="img"
         aria-label="Set"
       />
     )

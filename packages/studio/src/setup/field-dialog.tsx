@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactElement, useId, useState } from 'react'
+import { type ReactElement, type SubmitEvent, useId, useState } from 'react'
 import type { CollectionInfo, RuntimeFieldDefinition } from '../lib/api.js'
 import { collectionLabel } from '../lib/format.js'
 import { Button } from '../ui/button.js'
@@ -140,7 +140,7 @@ export function FieldDialog(props: FieldDialogProps): ReactElement {
   const [form, setForm] = useState(() => formOf(field))
   const set: Setter = (key) => (value) => setForm((current) => ({ ...current, [key]: value }))
   const { busy, error, setError, run } = useBusyAction()
-  function submit(event: FormEvent): void {
+  function submit(event: SubmitEvent): void {
     event.preventDefault()
     const invalid = fieldFormError(form)
     if (invalid) {
