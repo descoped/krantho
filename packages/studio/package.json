@@ -33,7 +33,7 @@
     "@krantho/ai": "workspace:*",
     "@krantho/core": "workspace:*",
     "@krantho/seo-shared": "workspace:*",
-    "@milkdown/core": "7.23.0",
+    "@milkdown/core": "7.23.1",
     "@milkdown/plugin-history": "7.23.0",
     "@milkdown/preset-commonmark": "7.23.0",
     "@milkdown/preset-gfm": "7.23.0",
