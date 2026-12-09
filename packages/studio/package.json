@@ -28,8 +28,8 @@
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@krantho/ai": "workspace:*",
     "@krantho/core": "workspace:*",
     "@krantho/seo-shared": "workspace:*",
