@@ -1472,7 +1472,7 @@ importers:
         specifier: ^3.0.3
         version: 3.0.3(svelte@5.60.2)(typescript@6.0.3)
       svelte:
-        specifier: ^5.60.0
+        specifier: ^5.60.2
         version: 5.60.2
       svelte-check:
         specifier: ^4.7.9
