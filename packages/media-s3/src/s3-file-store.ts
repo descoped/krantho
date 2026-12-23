@@ -29,7 +29,7 @@ class S3FileStore implements IFileStore {
     target: S3Target,
   ) {
     this.location = target.bucket
-    this.publicUrl = target.publicUrl.replace(/\/+$/, '')
+    this.publicUrl = trimTrailingSlashes(target.publicUrl)
   }
 
   async put(key: string, bytes: Uint8Array, contentType: string): Promise<StoredFile> {
@@ -105,4 +105,11 @@ export function createS3FileStore(section: S3MediaSection): IFileStore {
   const publicUrl = required(section.publicUrl, 'media.s3.publicUrl')
   const client = new S3Client(clientConfig(section, region))
   return new S3FileStore(client, { bucket, publicUrl })
+}
+
+/** `value` without its trailing slashes, in linear time (a `/\/+$/` regex is quadratic on many slashes) */
+function trimTrailingSlashes(value: string): string {
+  let end = value.length
+  while (end > 0 && value[end - 1] === '/') end--
+  return value.slice(0, end)
 }

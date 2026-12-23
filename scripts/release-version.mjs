@@ -105,7 +105,7 @@ function changelogEntry(version) {
     if (error.code === 'ENOENT') return undefined
     throw error
   }
-  const heading = new RegExp(`^## ${version.replaceAll('.', '\\.')}(?: - \\d{4}-\\d{2}-\\d{2})?\\s*$`, 'm')
+  const heading = new RegExp(`^## ${escapeRegExp(version)}(?: - \\d{4}-\\d{2}-\\d{2})?\\s*$`, 'm')
   return text.match(heading)?.[0].trim()
 }
 
@@ -139,4 +139,9 @@ if (command === 'current') {
 } else {
   console.error('usage: release-version.mjs set <MAJOR.MINOR.PATCH> | check <vMAJOR.MINOR.PATCH> | current')
   process.exit(1)
+}
+
+/** `value` with every regex metacharacter escaped */
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }

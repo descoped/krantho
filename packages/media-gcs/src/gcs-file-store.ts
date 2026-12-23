@@ -18,7 +18,7 @@ class GcsFileStore implements IFileStore {
     private readonly token: AccessTokenSource,
   ) {
     this.location = bucket
-    this.publicUrl = publicUrl.replace(/\/+$/, '')
+    this.publicUrl = trimTrailingSlashes(publicUrl)
   }
 
   async put(key: string, bytes: Uint8Array, contentType: string): Promise<StoredFile> {
@@ -86,4 +86,11 @@ export function createGcsFileStore(section: GcsMediaSection): IFileStore {
   const bucket = required(section.bucket, 'media.gcs.bucket')
   const publicUrl = required(section.publicUrl, 'media.gcs.publicUrl')
   return new GcsFileStore(bucket, publicUrl, createAccessTokenSource(section.credentials))
+}
+
+/** `value` without its trailing slashes, in linear time (a `/\/+$/` regex is quadratic on many slashes) */
+function trimTrailingSlashes(value: string): string {
+  let end = value.length
+  while (end > 0 && value[end - 1] === '/') end--
+  return value.slice(0, end)
 }

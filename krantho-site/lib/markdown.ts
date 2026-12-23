@@ -257,7 +257,8 @@ export async function renderMarkdown(source: string): Promise<Rendered> {
       },
       link({ href, title, tokens: inline }) {
         const content = this.parser.parseInline(inline)
-        const external = /^https?:\/\//.test(href) && !href.startsWith('https://krantho.com')
+        const host = /^https?:\/\//.test(href) ? URL.parse(href)?.hostname : undefined
+        const external = host !== undefined && host !== 'krantho.com'
         const titleAttr = title ? ` title="${escapeHtml(title)}"` : ''
         const rel = external ? ' rel="noopener" target="_blank"' : ''
         return `<a href="${escapeHtml(href)}"${titleAttr}${rel}>${content}</a>`

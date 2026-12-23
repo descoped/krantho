@@ -24,7 +24,17 @@ export interface SplitBody {
 /** The name a page uses for the lead when it marks sections */
 export const LEAD_SECTION = '__lead'
 
-const HEADING = /^##\s+(.+?)\s*#*\s*$/
+/**
+ * The text of a `## ` heading line without its closing `#`s, or undefined. Plain string
+ * operations, because a regex with neighbouring `\s*` and `#*` backtracks quadratically on
+ * a long line of spaces.
+ */
+function headingText(line: string): string | undefined {
+  if (!line.startsWith('##') || !/\s/.test(line.charAt(2))) return undefined
+  let text = line.slice(2).trim()
+  while (text.endsWith('#')) text = text.slice(0, -1)
+  return text.trimEnd() || undefined
+}
 const FENCE = /^\s*(`{3,}|~{3,})/
 
 /** The fence a line opens or closes, if it is one */
@@ -46,9 +56,9 @@ export function splitSections(body: string): SplitBody {
     if (marker && (!fence || (marker[0] === fence[0] && marker.length >= fence.length))) {
       fence = fence ? undefined : marker
     }
-    const heading = fence || marker ? null : HEADING.exec(line)
-    if (heading?.[1]) {
-      sections.push({ heading: heading[1], lines: [] })
+    const heading = fence || marker ? undefined : headingText(line)
+    if (heading) {
+      sections.push({ heading, lines: [] })
       continue
     }
     const current = sections.at(-1)
