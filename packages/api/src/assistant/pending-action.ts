@@ -13,8 +13,7 @@ export type BaseState = z.infer<typeof baseStateSchema>
 export type PendingAction = z.infer<typeof actionSchema>
 
 export type VerifyResult =
-  | { ok: true; action: PendingAction }
-  | { ok: false; status: 400 | 403 | 410; error: string }
+  { ok: true; action: PendingAction } | { ok: false; status: 400 | 403 | 410; error: string }
 
 /** Separates these MACs from JWTs and preview tokens signed with the same secret */
 const DOMAIN = 'krantho-assistant-action.v1.'

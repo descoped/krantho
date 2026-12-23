@@ -5,9 +5,7 @@ import type { References } from './media-model.js'
 export const REFERENCE_WAIT_MS = 5000
 
 export type RenameGateState =
-  | { phase: 'idle' }
-  | { phase: 'checking' }
-  | { phase: 'confirm'; count: number | null }
+  { phase: 'idle' } | { phase: 'checking' } | { phase: 'confirm'; count: number | null }
 
 /** What the references say about a rename: wait for them, save, or warn with the count (null: unknown) */
 function decide(references: References | undefined): 'wait' | 'save' | { count: number | null } {

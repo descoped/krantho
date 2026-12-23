@@ -4,9 +4,7 @@ import { errorMessage } from '../lib/fetch.js'
 import { loadPulse, type PulseData } from './pulse-sources.js'
 
 export type PulseState =
-  | { state: 'loading' }
-  | { state: 'error'; message: string }
-  | { state: 'ready'; data: PulseData }
+  { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; data: PulseData }
 
 /** Pulse's sources, read when the screen opens and again on `reload` */
 export function usePulse(): { pulse: PulseState; reload: () => void } {

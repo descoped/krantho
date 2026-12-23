@@ -47,10 +47,16 @@
       "allowedVersions": "<19"
     },
     {
-      "description": "Hold TypeScript below 7.1: 7.1 waits for the operator's go. Lift this rule by hand.",
+      "description": "Hold TypeScript below 7.1 (~7.0 in every package.json): 7.1 waits for the operator's go. Lift this rule by hand.",
       "matchManagers": ["npm"],
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7.1"
+    },
+    {
+      "description": "@sveltejs/package 4 requires TypeScript 7.1, so it waits with the TypeScript hold. Lift this rule with it.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@sveltejs/package"],
+      "allowedVersions": "<4"
     },
     {
       "description": "SvelteKit 3 and svelte-check support TypeScript 6, so the SvelteKit packages stay on it until TypeScript 7.1. Lift this rule by hand.",

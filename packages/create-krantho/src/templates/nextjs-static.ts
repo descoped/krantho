@@ -38,7 +38,7 @@ function packageJson(options: ProjectOptions): string {
   const devDeps: Record<string, string> = {
     '@types/node': '^26.6.11',
     '@types/react': '^19.3.3',
-    typescript: '^7.0.2',
+    typescript: '~7.0.2',
   }
   const pkg = {
     name: options.name,

@@ -7,8 +7,7 @@ import { type ServedGraph, servedGraph } from './served-graph.js'
 
 /** A live page's graph as served, or why it could not be read as served */
 export type PageGraphRead =
-  | { state: 'served'; served: ServedGraph; graph: PageGraph }
-  | { state: 'unserved'; reason: string }
+  { state: 'served'; served: ServedGraph; graph: PageGraph } | { state: 'unserved'; reason: string }
 
 export interface PageGraphTarget {
   page: PageSeoSummary
