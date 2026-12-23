@@ -3,6 +3,25 @@
 Every krantho release, newest first. Versions follow [semver.org](https://semver.org); a release's tag is
 `vMAJOR.MINOR.PATCH`.
 
+## 1.1.6 - 2026-12-23
+
+### Fixed
+
+- `@krantho/core` reads a body's `## ` section headings in linear time. Its heading pattern backtracked without end
+  on a long line of spaces, so a single line in a page body could hold up the server.
+- Trailing slashes are trimmed in linear time where a `/\/+$/` pattern was quadratic on a long run of slashes: the
+  public URL of `@krantho/media-gcs` and `@krantho/media-s3`, the `@id`s `@krantho/seo` builds, and the route
+  slugs of `@krantho/config`.
+
+### Changed
+
+- `@krantho/server` accepts `@vercel/functions` 3 or 4 as its optional peer; its tag purges work the same with both.
+- `@krantho/media-vercel-blob` is on `@vercel/blob` 3. Like krantho, it requires Node.js 22.
+- Studio's image editor is on `react-image-crop` 12: the crop stays inside the image however far the pointer moves.
+- `create-krantho` pins TypeScript to `~7.0.2` in the Next.js projects it creates.
+- Dependency updates, among them Next.js 16.5.3, SvelteKit 3.6, Svelte 5.63, Milkdown 7.26.1, `@xyflow/react` 13.1,
+  Vite 8.4.5, shiki 4.8, postgres 4.3 and the AWS SDK 3.1195.
+
 ## 1.1.5 - 2026-12-03
 
 ### Changed
