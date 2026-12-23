@@ -65,3 +65,23 @@ describe('materialized metadata defaults', () => {
     expect(retainDefaultProvenance([provenance(copied.values)], copied.metadata)).toHaveLength(1)
   })
 })
+
+describe('applyMetadataDefaults prototype keys', () => {
+  it.each(['__proto__', 'constructor', 'prototype'])('refuses a default named %s', (key) => {
+    const defaults = JSON.parse(`{"seo":{"${key}":{"polluted":true}}}`) as Record<
+      string,
+      Record<string, unknown>
+    >
+    expect(() => applyMetadataDefaults({}, defaults, ['seo'])).toThrow('Invalid default property')
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined()
+  })
+
+  it('refuses a prototype key nested inside a default object', () => {
+    const defaults = JSON.parse('{"seo":{"og":{"__proto__":{"polluted":true}}}}') as Record<
+      string,
+      Record<string, unknown>
+    >
+    expect(() => applyMetadataDefaults({}, defaults, ['seo'])).toThrow('Invalid default property')
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined()
+  })
+})
