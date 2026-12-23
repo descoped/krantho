@@ -100,7 +100,6 @@ krantho's tests check what krantho sends: the response headers for each provider
 
 - `invalidateByTag` and `dangerouslyDeleteByTag` work only inside a Vercel function and resolve as no-ops elsewhere, so a local server with `KRANTHO_CACHE_CDN_PROVIDER=vercel` sends the headers but purges nothing.
 - Vercel purges by tag only; a path purge is ignored with one warning. `next-isr` on Vercel never needs one.
-- The SvelteKit examples build with `@sveltejs/adapter-vercel` when `VERCEL` is set. A local build with `VERCEL=1` needs a Node version the adapter supports (20, 22 or 24).
 
 ## Purges
 

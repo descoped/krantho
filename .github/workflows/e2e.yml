@@ -10,7 +10,8 @@ name: E2E (Browser tests)
 #
 # It runs on every pull request that changes code, and on main after each merge: two
 # changes that pass alone can fail together, and the merged commit is what ships. It also
-# builds every example, so no separate example build runs.
+# builds every example, so no separate example build runs, and runs the page cache check
+# (`verify:cache`) of each example that has one.
 on:
   workflow_dispatch:
   pull_request:
@@ -99,6 +100,9 @@ jobs:
       - run: pnpm run build
       - name: Build the target
         run: pnpm --filter "$TARGET" run build
+      # The examples with a page cache check it under every topology against the built server
+      - name: Verify the page cache
+        run: pnpm --filter "$TARGET" run --if-present verify:cache
       - name: Install Chromium
         run: pnpm --filter @krantho/e2e exec playwright install --with-deps chromium
       # `--project` also limits the servers the suite starts to this target's

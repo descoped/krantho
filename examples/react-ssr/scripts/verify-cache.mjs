@@ -18,8 +18,12 @@ import { fileURLToPath } from 'node:url'
 const EXAMPLE_DIR = fileURLToPath(new URL('..', import.meta.url))
 const API_TOKEN = 'verify-cache-token'
 const DOCUMENT_TAG = 'k:d:pages:about'
-/** Tags of the page's JSON-LD read: every render of /about records them */
-const SEO_TAGS = ['k:seo', 'k:seo:doc%3apages%2fabout']
+/**
+ * Tags of the page's JSON-LD read: every render of /about records them. The page's own
+ * SEO is versioned with the document, so DOCUMENT_TAG covers it; these are the shared
+ * site, collection and route configurations
+ */
+const SEO_TAGS = ['k:seo', 'k:seo:site', 'k:seo:collection%3apages', 'k:seo:route']
 
 /**
  * A topology's `cdn.control` is the CDN's own lifetime header, or null when the

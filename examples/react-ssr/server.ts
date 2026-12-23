@@ -69,8 +69,10 @@ async function studioRoute(req: ExpressRequest, res: ExpressResponse, next: Next
 function seoRoute(apiPath: string) {
   return async (req: ExpressRequest, res: ExpressResponse, next: NextFunction): Promise<void> => {
     try {
-      const response = await api.handle(new Request(`http://${req.headers.host ?? 'localhost'}${apiPath}`))
-      res.setHeader('Cache-Control', 'no-cache')
+      const answer = await api.handle(new Request(`http://${req.headers.host ?? 'localhost'}${apiPath}`))
+      // The API's public cache header would let a CDN keep it, and no purge reaches it there
+      const response = new Response(answer.body, answer)
+      response.headers.set('Cache-Control', 'no-cache')
       await writeWebResponse(res, response)
     } catch (e) {
       next(e)

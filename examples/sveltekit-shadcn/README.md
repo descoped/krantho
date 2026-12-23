@@ -28,7 +28,7 @@ Collections read the shared `../content/` directory; it is imported into SQLite 
 
 ## Production server
 
-The example builds with `@sveltejs/adapter-node`: a plain Node server that runs in any container or VM. On Vercel, which runs functions rather than a Node server, `vite.config.ts` passes `@sveltejs/adapter-vercel` to SvelteKit instead — Vercel sets `VERCEL` during its build — so the code is the same on every host.
+The example builds with `@sveltejs/adapter-node`: a plain Node server that runs in any container or VM.
 
 ```bash
 pnpm run build
@@ -52,7 +52,7 @@ Pick the CDN in front of the server with `KRANTHO_CACHE_CDN_PROVIDER`. Each prov
 | Headers on a page | `Cache-Control: public, max-age=0, s-maxage=…, stale-while-revalidate=…` (CloudFront reads lifetimes only from `Cache-Control`), tags in `x-krantho-cache-tag` (`KRANTHO_CACHE_CDN_TAG_HEADER`) | `CDN-Cache-Control`, `Cache-Tag` | `Vercel-CDN-Cache-Control`, `Vercel-Cache-Tag` |
 | Purge | `CreateInvalidation` with `#tag` items | `invalidateCache` on the URL map | `invalidateByTag` / `dangerouslyDeleteByTag` |
 | Install in the app | `@aws-sdk/client-cloudfront` | nothing | `@vercel/functions` |
-| From the host | a cache policy that honours origin cache headers with Minimum TTL 0 (so a `private` or `no-store` response is never stored) and a Maximum TTL of at least `s-maxage`; the distribution's cache tag header set to the tag header name; AWS credentials from the SDK's default chain, allowed `cloudfront:CreateInvalidation` | a backend service with Cloud CDN behind the URL map; a token from the metadata server (a service account allowed `compute.urlMaps.invalidateCache`) or `KRANTHO_CACHE_CDN_GCP_ACCESS_TOKEN` | the site deployed on Vercel, where it builds with `@sveltejs/adapter-vercel` on its own; purges run only inside a Vercel function |
+| From the host | a cache policy that honours origin cache headers with Minimum TTL 0 (so a `private` or `no-store` response is never stored) and a Maximum TTL of at least `s-maxage`; the distribution's cache tag header set to the tag header name; AWS credentials from the SDK's default chain, allowed `cloudfront:CreateInvalidation` | a backend service with Cloud CDN behind the URL map; a token from the metadata server (a service account allowed `compute.urlMaps.invalidateCache`) or `KRANTHO_CACHE_CDN_GCP_ACCESS_TOKEN` | a site deployed on Vercel, which installs `@sveltejs/adapter-vercel` and builds with it; purges run only inside a Vercel function |
 
 ```bash
 # Amazon CloudFront
