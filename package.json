@@ -32,15 +32,15 @@
     "seo:enrich:meta": "tsx packages/tools/src/cms/generate-meta-descriptions.ts --root examples/nextjs-shadcn"
   },
   "devDependencies": {
-    "@biomejs/biome": "~2.6.10",
+    "@biomejs/biome": "~2.6.11",
     "@vitest/coverage-v8": "^5.1.2",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.1",
+    "tsx": "^4.23.16",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.9.0"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.30.1"
 }

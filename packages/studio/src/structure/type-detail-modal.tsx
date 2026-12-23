@@ -5,9 +5,7 @@ import { Button } from '../ui/button.js'
 import { Modal } from '../ui/modal.js'
 
 type Detail =
-  | { state: 'loading' }
-  | { state: 'ready'; detail: CatalogDetailResponse }
-  | { state: 'error' }
+  { state: 'loading' } | { state: 'ready'; detail: CatalogDetailResponse } | { state: 'error' }
 
 function useTypeDetail(type: string): Detail {
   const [detail, setDetail] = useState<Detail>({ state: 'loading' })

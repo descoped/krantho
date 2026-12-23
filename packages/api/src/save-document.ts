@@ -42,8 +42,7 @@ export type SaveDocumentResult =
   | { ok: false; response: ApiResponse }
 
 type PreparedFields =
-  | { ok: true; fields: Record<string, unknown> }
-  | { ok: false; response: ApiResponse }
+  { ok: true; fields: Record<string, unknown> } | { ok: false; response: ApiResponse }
 
 /**
  * Validate a document's values against the collection's active contract, as

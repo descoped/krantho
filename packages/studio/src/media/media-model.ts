@@ -91,9 +91,7 @@ export function referencingDocuments(usage: readonly MediaReference[]): Referenc
 
 /** What a media item's references are known to be */
 export type References =
-  | { state: 'loading' }
-  | { state: 'failed' }
-  | { state: 'ready'; documents: ReferencingDocument[] }
+  { state: 'loading' } | { state: 'failed' } | { state: 'ready'; documents: ReferencingDocument[] }
 
 /** The tile's and the drawer's line: a count from the API, or why there is none */
 export function referenceText(references: References | undefined): string {

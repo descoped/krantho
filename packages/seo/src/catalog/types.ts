@@ -33,12 +33,7 @@ export interface CatalogType extends CatalogEntry {
 }
 
 export type CatalogCategory =
-  | 'business'
-  | 'content'
-  | 'commerce'
-  | 'people'
-  | 'navigation'
-  | 'reviews'
+  'business' | 'content' | 'commerce' | 'people' | 'navigation' | 'reviews'
 
 export const CATEGORY_LABELS = {
   business: 'Business & Organization',

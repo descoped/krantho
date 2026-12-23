@@ -7,9 +7,7 @@ import { type PercentRegion, toMediaCrop, toPercentRegion } from './image-editor
 export type EditorTool = 'crop' | 'hotspot'
 
 type Loaded =
-  | { state: 'loading' }
-  | { state: 'missing'; message: string }
-  | { state: 'ready'; item: MediaItem }
+  { state: 'loading' } | { state: 'missing'; message: string } | { state: 'ready'; item: MediaItem }
 
 export interface ImageEditor {
   loaded: Loaded

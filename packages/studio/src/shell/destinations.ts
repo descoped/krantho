@@ -28,13 +28,7 @@ export type Visibility = (caps: RuntimeCapabilities, viewer: Viewer) => boolean
 export type DestinationId = 'pulse' | 'site' | 'structure' | 'media' | 'setup'
 
 export type SetupTabId =
-  | 'collections'
-  | 'locales'
-  | 'ai'
-  | 'integrations'
-  | 'checkpoints'
-  | 'people'
-  | 'environment'
+  'collections' | 'locales' | 'ai' | 'integrations' | 'checkpoints' | 'people' | 'environment'
 
 export interface Destination<Id extends string = DestinationId> {
   id: Id

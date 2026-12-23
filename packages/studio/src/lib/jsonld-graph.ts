@@ -72,12 +72,7 @@ export interface GraphLayout {
 
 /** Schema.org catalog category (mirrors the six categories defined in `@krantho/seo`). */
 export type CatalogCategory =
-  | 'business'
-  | 'content'
-  | 'commerce'
-  | 'people'
-  | 'navigation'
-  | 'reviews'
+  'business' | 'content' | 'commerce' | 'people' | 'navigation' | 'reviews'
 
 /** Human-readable labels for the six catalog categories. */
 export const CATEGORY_LABELS: Record<CatalogCategory, string> = {

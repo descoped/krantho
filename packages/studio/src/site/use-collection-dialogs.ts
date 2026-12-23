@@ -5,8 +5,7 @@ import type { CollectionView } from './use-collection-view.js'
 
 /** A bulk dialog keeps what it acts on, so it stays open with its result even if the list then fails to reload */
 export type Dialog =
-  | { kind: 'bulk'; action: BulkAction; slugs: string[]; locale: string }
-  | { kind: 'import' }
+  { kind: 'bulk'; action: BulkAction; slugs: string[]; locale: string } | { kind: 'import' }
 
 export interface CollectionDialogs {
   dialog: Dialog | null

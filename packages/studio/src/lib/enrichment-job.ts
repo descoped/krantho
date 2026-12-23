@@ -25,8 +25,7 @@ export type EnrichScope =
 
 /** What a job came to: nothing to enrich (the API's reason), or its final status */
 export type JobResult =
-  | { state: 'empty'; message: string }
-  | { state: 'finished'; status: EnrichStatusResponse }
+  { state: 'empty'; message: string } | { state: 'finished'; status: EnrichStatusResponse }
 
 /** How often a running job is asked about */
 const POLL_INTERVAL_MS = 500

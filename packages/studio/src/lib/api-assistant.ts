@@ -20,12 +20,7 @@ export interface AssistantChatRequest {
 export type AssistantErrorCode = ChatErrorCode | 'limit' | 'internal'
 
 export type AssistantDoneReason =
-  | 'end_turn'
-  | 'max_tokens'
-  | 'refusal'
-  | 'limit'
-  | 'aborted'
-  | 'error'
+  'end_turn' | 'max_tokens' | 'refusal' | 'limit' | 'aborted' | 'error'
 
 /** One document, addressed exactly */
 export interface DocumentRef {
@@ -69,11 +64,7 @@ export interface SeoFinding {
 }
 
 export type PendingActionKind =
-  | 'save_documents'
-  | 'publish'
-  | 'delete'
-  | 'save_seo_properties'
-  | 'save_llms_txt'
+  'save_documents' | 'publish' | 'delete' | 'save_seo_properties' | 'save_llms_txt'
 
 /** A proposal the user confirms in the chat */
 export interface PendingActionView {

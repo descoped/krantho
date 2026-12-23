@@ -37,7 +37,7 @@
     "@krantho/schema": "workspace:*",
     "@krantho/seo-shared": "workspace:*",
     "@krantho/studio": "workspace:*",
-    "chokidar": "^6.0.0",
+    "chokidar": "^6.0.1",
     "gray-matter": "^4.0.3",
     "yaml": "^2.9.1"
   },
@@ -48,7 +48,7 @@
     "@krantho/media-s3": "workspace:*",
     "@krantho/media-vercel-blob": "workspace:*",
     "@krantho/persistence-postgres": "workspace:*",
-    "@vercel/functions": "^3.9.9",
+    "@vercel/functions": "^3.9.9 || ^4.0.0",
     "postgres": "^4.1.1"
   },
   "peerDependenciesMeta": {
@@ -78,15 +78,15 @@
     }
   },
   "devDependencies": {
-    "@aws-sdk/client-cloudfront": "^3.1184.0",
+    "@aws-sdk/client-cloudfront": "^3.1195.0",
     "@krantho/media-gcs": "workspace:*",
     "@krantho/media-local": "workspace:*",
     "@krantho/media-s3": "workspace:*",
     "@krantho/media-vercel-blob": "workspace:*",
-    "@testcontainers/postgresql": "^12.2.2",
-    "@types/node": "^26.6.11",
-    "@vercel/functions": "^3.12.3",
-    "typescript": "^7.0.2",
+    "@testcontainers/postgresql": "^12.2.3",
+    "@types/node": "^26.6.12",
+    "@vercel/functions": "^4.0.7",
+    "typescript": "~7.0.2",
     "zod": "^4.6.7"
   }
 }

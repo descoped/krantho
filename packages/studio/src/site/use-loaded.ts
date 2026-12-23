@@ -2,9 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { errorMessage } from '../lib/fetch.js'
 
 export type Loaded<T> =
-  | { state: 'loading' }
-  | { state: 'error'; message: string }
-  | { state: 'ready'; data: T }
+  { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; data: T }
 
 /**
  * A screen's data, read when `load` changes and again on `reload`. A new

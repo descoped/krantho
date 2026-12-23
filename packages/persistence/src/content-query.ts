@@ -33,8 +33,7 @@ export interface PublishedQuery<P extends QueryProjection = QueryProjection> ext
 }
 
 export type ContentQuery<P extends QueryProjection = QueryProjection> =
-  | CurrentQuery<P>
-  | PublishedQuery<P>
+  CurrentQuery<P> | PublishedQuery<P>
 
 export type QueryItem<P extends QueryProjection> = P extends 'meta'
   ? DocumentMeta

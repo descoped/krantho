@@ -1,6 +1,6 @@
 import { ArrowLeft, RotateCcw, Save } from 'lucide-react'
 import { type KeyboardEvent, type MouseEvent, type ReactElement, useRef, useState } from 'react'
-import ReactCrop from 'react-image-crop'
+import { ReactCrop } from 'react-image-crop'
 import { Link, useNavigate, useParams } from 'react-router'
 import 'react-image-crop/dist/ReactCrop.css'
 import { ActionButton } from '../editor/action-button.js'
