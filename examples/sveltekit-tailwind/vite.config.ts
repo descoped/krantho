@@ -3,10 +3,9 @@ import { sveltekit } from '@sveltejs/kit/vite'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
-// A Node server (`node build`) that runs in any container or VM. The CDN in
-// front of it is chosen by configuration at deploy time — see README.md.
-
 export default defineConfig({
+  // A Node server (`node build`) that runs in any container or VM. The CDN in
+  // front of it is chosen by configuration at deploy time — see README.md.
   plugins: [tailwindcss(), sveltekit({ adapter: adapter() })],
   // better-sqlite3 (pulled in transitively via @krantho/persistence-sqlite by
   // the krantho server the API route and the page loads run) uses __filename,
