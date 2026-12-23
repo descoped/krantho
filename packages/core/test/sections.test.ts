@@ -49,6 +49,19 @@ describe('splitSections', () => {
     expect(splitSections('##   How it works  ##\n\nx').sections[0]?.heading).toBe('How it works')
   })
 
+  it('reads a line of only closing #s as body text, not a heading', () => {
+    expect(splitSections('## #\n\nx')).toEqual({ lead: '## #\n\nx', sections: [] })
+  })
+
+  // The \r, which `.` does not match, made the old heading regex fail only after it had
+  // tried every split of the spaces: a line like this one never finished
+  it('reads a long heading line in linear time', () => {
+    const line = `## a${' '.repeat(50_000)}\rb`
+    const started = performance.now()
+    expect(splitSections(line).sections).toHaveLength(1)
+    expect(performance.now() - started).toBeLessThan(500)
+  })
+
   it('keeps an empty section', () => {
     expect(splitSections('## Empty\n## Next\n\nx').sections).toEqual([
       { heading: 'Empty', markdown: '' },

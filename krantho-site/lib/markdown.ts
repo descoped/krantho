@@ -2,6 +2,7 @@ import { Marked, type Token, type Tokens } from 'marked'
 import { highlight } from './highlight'
 import { sample, snippetCode, text, type Doc } from './content'
 import { diagramHtml } from './diagrams'
+import { isExternalLink } from './links'
 
 // Markdown for krantho.com pages and docs, rendered on the server:
 //   - headings get ids and anchors; h2/h3 form the table of contents
@@ -257,7 +258,7 @@ export async function renderMarkdown(source: string): Promise<Rendered> {
       },
       link({ href, title, tokens: inline }) {
         const content = this.parser.parseInline(inline)
-        const external = /^https?:\/\//.test(href) && !href.startsWith('https://krantho.com')
+        const external = isExternalLink(href)
         const titleAttr = title ? ` title="${escapeHtml(title)}"` : ''
         const rel = external ? ' rel="noopener" target="_blank"' : ''
         return `<a href="${escapeHtml(href)}"${titleAttr}${rel}>${content}</a>`

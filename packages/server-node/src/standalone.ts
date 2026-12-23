@@ -80,7 +80,7 @@ async function serveStatic(
   const filePath = resolve(join(staticDir, urlPath))
 
   // Prevent directory traversal — trailing separator prevents sibling-directory bypass
-  if (!filePath.startsWith(safeRoot) && filePath !== resolvedDir) {
+  if (!filePath.startsWith(safeRoot)) {
     return false
   }
 

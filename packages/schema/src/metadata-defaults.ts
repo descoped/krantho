@@ -43,7 +43,7 @@ function fillMissing(
   result: AppliedDefaults,
 ): void {
   for (const [key, value] of Object.entries(source)) {
-    if (['__proto__', 'prototype', 'constructor'].includes(key))
+    if (key === '__proto__' || key === 'prototype' || key === 'constructor')
       throw new Error('Invalid default property')
     const path = `${prefix}/${pointerPart(key)}`
     const missing = !Object.hasOwn(target, key)

@@ -20,7 +20,7 @@ if (version.includes('-')) {
   process.exit(0)
 }
 
-const pattern = new RegExp(`^version:\\s*['"]?${version.replaceAll('.', '\\.')}['"]?\\s*$`, 'm')
+const pattern = new RegExp(`^version:\\s*['"]?${escapeRegExp(version)}['"]?\\s*$`, 'm')
 const entry = readdirSync(releases)
   .filter((name) => name.endsWith('.md'))
   .find((name) => pattern.test(readFileSync(join(releases, name), 'utf-8').split(/^---\s*$/m)[1] ?? ''))
@@ -30,3 +30,8 @@ if (!entry) {
   process.exit(1)
 }
 console.log(`${tag}: /changelog entry ${entry}`)
+
+/** `value` with every regex metacharacter escaped */
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}

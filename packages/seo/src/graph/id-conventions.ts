@@ -31,7 +31,7 @@
  * (`''`) both read `https://example.com/#…`
  */
 export function documentId(baseUrl: string, path: string, fragment: string): string {
-  const page = `${baseUrl.replace(/\/+$/, '')}${path.replace(/\/+$/, '')}`
+  const page = `${trimTrailingSlashes(baseUrl)}${trimTrailingSlashes(path)}`
   return `${page}/#${fragment}`
 }
 
@@ -89,4 +89,11 @@ export function serviceId(baseUrl: string, path: string): string {
 
 export function productId(baseUrl: string, path: string): string {
   return documentId(baseUrl, path, 'product')
+}
+
+/** `value` without its trailing slashes, in linear time (a `/\/+$/` regex is quadratic on many slashes) */
+function trimTrailingSlashes(value: string): string {
+  let end = value.length
+  while (end > 0 && value[end - 1] === '/') end--
+  return value.slice(0, end)
 }
