@@ -83,7 +83,7 @@
     "@krantho/media-local": "workspace:*",
     "@krantho/media-s3": "workspace:*",
     "@krantho/media-vercel-blob": "workspace:*",
-    "@testcontainers/postgresql": "^12.2.3",
+    "@testcontainers/postgresql": "^12.2.4",
     "@types/node": "^26.6.12",
     "@vercel/functions": "^4.0.7",
     "typescript": "~7.0.2",
