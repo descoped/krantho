@@ -1113,8 +1113,8 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       '@vercel/functions':
-        specifier: ^4.0.7
-        version: 4.0.7(@aws-sdk/credential-provider-web-identity@3.973.2)
+        specifier: ^4.0.10
+        version: 4.0.10(@aws-sdk/credential-provider-web-identity@3.973.2)
       typescript:
         specifier: ~7.0.2
         version: 7.0.2
@@ -3039,12 +3039,15 @@ packages:
   '@vercel/cli-config@0.6.3':
     resolution: {integrity: sha512-dnXAmYu1qQwAorYnPvD/8A1RwAabbwBlbd1PZv/xwuc/NG1k95DecHoQG/3VT0IMiPNuD00Y0IafNwPUGzWw7w==}
 
+  '@vercel/cli-config@0.6.6':
+    resolution: {integrity: sha512-0EThHc5czDZUj0b4Bs4x3kKFjYwFVhn+F8Una27b34AZAkRnUiS46+d6/gfqjXQuUUoiLqXKitVEVtbHeNtubg==}
+
   '@vercel/cli-exec@2.0.4':
     resolution: {integrity: sha512-Fxduw9HQo3egHqXGwLKhHLFJDFpAyAqaCRVMo8X5iCqgeMvX6YUYVhXz9pelvGlnFi/izO0x8Bh8NyvBt3/qDw==}
     engines: {node: '>= 22'}
 
-  '@vercel/functions@4.0.7':
-    resolution: {integrity: sha512-Awj4HK0skKRqzhjaAbLFrPOvqhNXAdb6UARXLiu6mc9EVON62macRlgUrNthF6bUgxi7XdbjVNLo3llHi6OFhg==}
+  '@vercel/functions@4.0.10':
+    resolution: {integrity: sha512-0KAVSXQTh1E0DtqMsiZg6Zq4q8GpRhtw/UJJvVbTIT2OuoFJ3tYWR0tKJh9EuZ4++uaJZOLHgr7o9iiGeJeznQ==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@aws-sdk/credential-provider-web-identity': '*'
@@ -3054,6 +3057,10 @@ packages:
         optional: true
       ws:
         optional: true
+
+  '@vercel/oidc@6.0.10':
+    resolution: {integrity: sha512-WaxtP1mzQ02U7ltq3U/8HGZw7Aj4rfw/ecgLK5OD8oUv0qzqCYEs8aLWjSR75TO6vlFSQ92zGp4IB8KF3DsIBA==}
+    engines: {node: '>= 22'}
 
   '@vercel/oidc@6.0.7':
     resolution: {integrity: sha512-PqpMfte/FAuhwsRyXIrhl/kGip2cYNqnBF9FjyxN3ixs5D03vwKMXIenOsRxvY+QtNC1/hyA3honabkqwAmujg==}
@@ -6540,15 +6547,25 @@ snapshots:
       xdg-app-paths: 5.1.0
       zod: 4.6.7
 
+  '@vercel/cli-config@0.6.6':
+    dependencies:
+      xdg-app-paths: 5.1.0
+      zod: 4.6.7
+
   '@vercel/cli-exec@2.0.4':
     dependencies:
       execa: 5.1.1
 
-  '@vercel/functions@4.0.7(@aws-sdk/credential-provider-web-identity@3.973.2)':
+  '@vercel/functions@4.0.10(@aws-sdk/credential-provider-web-identity@3.973.2)':
     dependencies:
-      '@vercel/oidc': 6.0.7
+      '@vercel/oidc': 6.0.10
     optionalDependencies:
       '@aws-sdk/credential-provider-web-identity': 3.973.2
+
+  '@vercel/oidc@6.0.10':
+    dependencies:
+      '@vercel/cli-config': 0.6.6
+      '@vercel/cli-exec': 2.0.4
 
   '@vercel/oidc@6.0.7':
     dependencies:
