@@ -25,7 +25,7 @@ minimumReleaseAgeExclude:
 # unpatched version of, within the major the parent uses.
 overrides:
   # glob 9 to 14.0.1 (CVE: AbortSignal traversal) and the minimatch they bring; their users take 14's API
-  'glob@>=9 <14.0.2': ^14.0.2
+  'glob@>=9 <14.0.2': ^15.0.0
   # cross-spawn 7.0.x (command injection on Windows when spawning batch files), under execa and cross-env
   'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2
   # tar 7.5.22 and later 7.x (symlink escape, extraction deadlocks, zstd crash). Its one user is
