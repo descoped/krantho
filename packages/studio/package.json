@@ -37,7 +37,7 @@
     "@milkdown/plugin-history": "7.26.1",
     "@milkdown/preset-commonmark": "7.26.1",
     "@milkdown/preset-gfm": "7.26.1",
-    "@milkdown/prose": "7.26.1",
+    "@milkdown/prose": "7.28.1",
     "@milkdown/utils": "7.26.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
